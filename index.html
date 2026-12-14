@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fahimeh Tolouee — XR &amp; Front-End Developer</title>
+  <meta name="description" content="Fahimeh Tolouee — XR Developer (Unity, Meta Quest 3, HoloLens 2) and Front-End Software Engineer (React, Next.js, React Native)." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #222222;
+      --ink-body: #333333;
+      --muted: #666666;
+      --subtle: #777777;
+      --accent: #DC3522;
+      --line: #E2E2E2;
+      --rule: #BDBDBD;
+      --surface: #FAFAFA;
+      --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink-body);
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .cv-section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .cv-section-heading .cv-accent {
+      color: var(--accent);
+    }
+
+    .cv-section-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background-color: var(--rule);
+      transform: translateY(-2px);
+    }
+
+    .view-enter {
+      animation: sheetEnter 320ms var(--ease-calm) both;
+    }
+
+    @keyframes sheetEnter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stagger-card {
+      opacity: 0;
+      animation: sheetEnter 420ms var(--ease-calm) forwards;
+    }
+
+    .quiet-link {
+      position: relative;
+      color: var(--muted);
+      transition: color 260ms var(--ease-calm);
+    }
+
+    .quiet-link:hover,
+    .quiet-link.is-active {
+      color: var(--ink);
+    }
+
+    .quiet-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 300ms var(--ease-calm);
+    }
+
+    .quiet-link:hover::after,
+    .quiet-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .project-card {
+      position: relative;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      transition: border-color 360ms var(--ease-calm);
+    }
+
+    .project-card:hover {
+      border-color: var(--ink-body);
+    }
+
+    .project-card .media-zoom {
+      transition: transform 500ms var(--ease-calm);
+    }
+
+    .project-card:hover .media-zoom {
+      transform: scale(1.018);
+    }
+
+    .project-card .crimson-sweep {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 420ms var(--ease-calm);
+    }
+
+    .project-card:hover .crimson-sweep {
+      transform: scaleX(1);
+    }
+
+    .project-card .open-cue {
+      color: var(--muted);
+      transform: translateX(-3px);
+      transition: color 320ms var(--ease-calm), transform 320ms var(--ease-calm);
+    }
+
+    .project-card:hover .open-cue {
+      color: var(--accent);
+      transform: translateX(0);
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4D4;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#333333] min-h-screen flex flex-col">
+
+  <!-- Top Utility Bar -->
+  <nav aria-label="Primary Navigation" class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-[#E2E2E2]">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 h-12 flex items-center justify-between text-[13px]">
+      <a
+        href="#/"
+        onclick="navigate(event, '/')"
+        class="font-mono-code text-xs text-[#666666] hover:text-[#222222] transition-colors"
+      >
+        fahimeh94tolouee.github.io
+      </a>
+
+      <div class="flex items-center gap-6">
+        <a
+          id="nav-work"
+          href="#/"
+          onclick="navigate(event, '/')"
+          class="quiet-link is-active"
+        >
+          Projects
+        </a>
+        <a
+          href="resume.pdf?v=2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono-code text-[11px] px-2.5 py-1 border border-[#E2E2E2] text-[#222222] hover:border-[#DC3522] hover:text-[#DC3522] transition-colors"
+        >
+          CV PDF ↗
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="max-w-4xl w-full mx-auto px-5 sm:px-8 pt-10 sm:pt-12 pb-6 text-center">
+    <h1 class="text-4xl sm:text-[44px] tracking-[-0.02em] leading-none text-[#222222]">
+      <a href="#/" onclick="navigate(event, '/')" class="hover:opacity-85 transition-opacity">
+        <span class="font-light text-[#666666]">Fahimeh</span>
+        <span class="font-bold text-[#222222]">Tolouee</span>
+      </a>
+    </h1>
+
+    <p class="mt-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#DC3522]">
+      XR &amp; Front-End Developer
+    </p>
+
+    <p class="mt-3 max-w-2xl mx-auto text-[13.5px] leading-relaxed text-[#555555]">
+      I like building things, testing them with people, and learning along the way, with a recent focus on XR development.
+      Before that, I worked as a front-end developer. Here are some of my projects that I can show visually.
+    </p>
+
+    <div class="mt-3.5 flex flex-wrap items-center justify-center gap-y-1 text-xs text-[#333333]">
+      <a href="https://github.com/fahimeh94tolouee" target="_blank" rel="noopener noreferrer" class="quiet-link px-2.5">
+        GitHub
+      </a>
+      <span class="text-[#BDBDBD] select-none">|</span>
+      <a href="https://www.linkedin.com/in/fahimeh-tolouee/" target="_blank" rel="noopener noreferrer" class="quiet-link px-2.5">
+        LinkedIn
+      </a>
+      <span class="text-[#BDBDBD] select-none">|</span>
+      <a href="mailto:fahimeh.tolouee@unb.ca" class="quiet-link px-2.5">
+        Email
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app" class="flex-1 w-full"></main>
+
+  <!-- Footer -->
+  <footer class="max-w-4xl w-full mx-auto px-5 sm:px-8 mt-16 pb-10">
+    <div class="pt-5 border-t border-[#E2E2E2] text-center text-xs text-[#777777]">
+      <span>&copy; 2026 Fahimeh Tolouee</span>
+    </div>
+  </footer>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'mindful-dishwashing-mr',
+        index: '01',
+        title: 'Mixed Reality System for Informal Mindfulness',
+        category: 'Spatial & XR',
+        year: 'Sep 2024 – Jun 2026',
+        hasVideo: true,
+        stack: 'Unity (URP), C#, Shader Graph, Meta Quest 3, Meta XR SDK, Blender, Python',
+        cardMediaHtml: `
+          <img src="assets/mindful-setup.png" alt="Mixed Reality System for Informal Mindfulness" class="w-full h-full object-cover" />
+        `,
+        shortDesc:
+          'A Meta Quest 3 mixed reality system for mindful dishwashing combining real-world interaction with subtle, non-verbal virtual cues.',
+        note:
+          'A mixed reality system for mindful dishwashing was developed to combine real-world interaction with virtual augmentation and embed guidance through subtle, non-verbal cues. Real plates, a sponge, and a basin preserve the physical feel of the task while aligned virtual overlays and gentle audio-visual cues guide slower, present-moment engagement.',
+        contextLine:
+          'Master’s thesis at the SPECTRAL Spatial Computing Research Centre, University of New Brunswick.',
+        links: [],
+        stageClass: 'aspect-[16/9] max-h-[480px] bg-black',
+        mediaHtml: `
+          <video controls preload="metadata" poster="assets/mindful-poster.jpg" playsinline class="w-full h-full object-contain bg-black">
+            <source src="assets/mindful-demo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        `
+      },
+      {
+        id: 'nursingsim-vr',
+        index: '02',
+        title: 'NursingSim',
+        category: 'Spatial & XR',
+        year: 'Sep – Nov 2025',
+        hasVideo: true,
+        stack: 'Unity (URP), C#, Meta XR SDK, Speech-to-Text, LLM, Convai',
+        cardMediaHtml: `
+          <img src="assets/nursingsim-poster.jpg" alt="NursingSim VR training app" class="w-full h-full object-cover" />
+        `,
+        shortDesc:
+          'A VR clinical digital twin where nursing students practice trauma-informed, culturally safe communication and healthcare navigation.',
+        note:
+          'The NursingSim VR experience was developed to provide nursing students with a digital twin of real clinical environments in which they encounter patients, enabling them to practice essential soft skills, including trauma-informed and culturally safe communication as well as healthcare navigation, particularly when caring for individuals from vulnerable backgrounds who have limited English proficiency and are new to the healthcare system.',
+        roleNote:
+          'Focused on hand-based VR interaction, scenario flow, and real-time voice-driven patient dialogue.',
+        contextLine:
+          'Developed for the Faculty of Nursing at the University of New Brunswick (SPECTRAL Spatial Computing Research Centre).',
+        links: [],
+        stageClass: 'aspect-[16/9] max-h-[480px] bg-black',
+        mediaHtml: `
+          <video controls preload="metadata" poster="assets/nursingsim-poster.jpg" playsinline class="w-full h-full object-contain bg-black">
+            <source src="assets/nursingsim-demo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        `
+      },
+      {
+        id: 'contextual-toolbars-mr',
+        index: '03',
+        title: 'Designing Contextual Toolbars for Mixed Reality',
+        category: 'Spatial & XR',
+        year: '2025 – 2026',
+        hasVideo: true,
+        stack: 'Unity, C#, MRTK, HoloLens 2',
+        cardMediaHtml: `
+          <img src="assets/toolbars-card.jpg" alt="Contextual toolbars in mixed reality" class="w-full h-full object-cover" />
+        `,
+        shortDesc:
+          'A HoloLens 2 research app investigating height-based adaptive contextual toolbars and 3D Bézier visual links.',
+        note:
+          'A mixed reality research project studying how floating toolbars should be placed around 3D objects—or visually linked back to out-of-sight ones—so people can reach controls with less movement.',
+        roleNote:
+          'This was my first XR project and helped me learn 3D coordinate systems, spatial placement, and bounding-box geometry. I worked on the height-based adaptive toolbar placement, toolbar scaling, parts of the 3D Bézier visual links, and study flow and logging.',
+        contextLine:
+          'Co-developed at the SPECTRAL Spatial Computing Research Centre, University of New Brunswick · Published at Graphics Interface 2026.',
+        links: [
+          { label: 'Read Paper (DOI) ↗', url: 'https://doi.org/10.1145/3831423.3831449' }
+        ],
+        stageClass: 'aspect-[16/9] max-h-[540px] bg-[#121620]',
+        mediaHtml: `
+          <video controls preload="metadata" poster="assets/toolbars-poster.jpg" playsinline class="w-full h-full object-contain bg-[#121620]">
+            <source src="assets/toolbars-demo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        `
+      },
+      {
+        id: 'mapsa-tankhahgardan',
+        index: '04',
+        title: 'Mapsa & Tankhahgardan',
+        category: 'Software & Web',
+        year: 'Apr 2019 – Aug 2023',
+        hasVideo: false,
+        stack: 'React, Redux, JavaScript, HTML, CSS, PWA',
+        cardMediaHtml: `
+          <div class="w-full h-full bg-[#FAFAFA] flex flex-col justify-between p-5 select-none">
+            <div class="flex items-center justify-between text-[10px] font-mono-code text-[#777777]">
+              <span>PRODUCTION SAAS</span>
+              <span>10,000+ COMPANIES</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div class="bg-white border border-[#222222] p-3.5">
+                <div class="font-mono-code text-[10px] text-[#DC3522]">TANKHAHGARDAN.COM</div>
+                <div class="mt-1.5 text-[13px] font-bold text-[#222222]">Expense Management</div>
+                <div class="mt-1 text-[11px] text-[#666666]">10,000+ companies</div>
+              </div>
+              <div class="bg-white border border-[#BDBDBD] p-3.5">
+                <div class="font-mono-code text-[10px] text-[#222222]">MAPSA.IR</div>
+                <div class="mt-1.5 text-[13px] font-bold text-[#222222]">Project Accounting</div>
+                <div class="mt-1 text-[11px] text-[#666666]">Construction finance</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[10px] font-mono-code text-[#777777] border-t border-[#E2E2E2] pt-2">
+              <span>REACT · RESPONSIVE WEB · PWA</span>
+              <span>2019 – 2023</span>
+            </div>
+          </div>
+        `,
+        shortDesc:
+          'Commercial React web apps and PWAs for construction project accounting (Mapsa) and expense management (Tankhahgardan).',
+        note:
+          'Commercial web apps for construction project accounting (Mapsa) and corporate expense management (Tankhahgardan).',
+        roleNote:
+          'I worked on the React front ends and mobile PWAs alongside the team, and later as the only front-end developer.',
+        contextLine:
+          'Domus Group, Tehran.',
+        links: [],
+        stageClass: 'bg-[#FAFAFA]',
+        mediaHtml: `
+          <div class="p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <a href="https://tankhahgardan.com/" target="_blank" rel="noopener noreferrer" class="group block bg-white border border-[#222222] hover:border-[#DC3522] p-5 transition-colors">
+              <div class="flex items-center justify-between font-mono-code text-[11px] text-[#DC3522]">
+                <span>TANKHAHGARDAN.COM</span>
+                <span class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">&nearr;</span>
+              </div>
+              <h4 class="mt-1.5 text-base font-bold text-[#222222] group-hover:text-[#DC3522] transition-colors">Expense Management</h4>
+              <p class="mt-2 text-sm text-[#555555]">Web app, responsive PWA, and landing page used by more than 10,000 companies.</p>
+            </a>
+            <a href="https://mapsa.ir/" target="_blank" rel="noopener noreferrer" class="group block bg-white border border-[#BDBDBD] hover:border-[#DC3522] p-5 transition-colors">
+              <div class="flex items-center justify-between font-mono-code text-[11px] text-[#222222] group-hover:text-[#DC3522] transition-colors">
+                <span>MAPSA.IR</span>
+                <span class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">&nearr;</span>
+              </div>
+              <h4 class="mt-1.5 text-base font-bold text-[#222222] group-hover:text-[#DC3522] transition-colors">Construction Project Accounting</h4>
+              <p class="mt-2 text-sm text-[#555555]">Accounting web interface, responsive PWA, and landing page built in React.</p>
+            </a>
+          </div>
+        `
+      },
+      {
+        id: 'dorm-app',
+        index: '05',
+        title: 'Dorm App',
+        category: 'Software & Web',
+        year: 'Aug 2020',
+        hasVideo: true,
+        stack: 'React Native, Redux-Saga, Django REST Framework, OAuth2',
+        cardMediaHtml: `
+          <div class="w-full h-full bg-[#17151f] flex items-center justify-center overflow-hidden">
+            <img src="assets/dorm-rooms.jpg" alt="Dorm App mobile demo" class="h-full w-auto object-contain" />
+          </div>
+        `,
+        shortDesc:
+          'A mobile app and backend to help university students find compatible dorm roommates.',
+        note:
+          'A mobile app and backend developed to help university students find compatible dorm roommates.',
+        roleNote:
+          'An early full-stack project where I learned to connect a Django backend with a React Native client and manage authentication and async state.',
+        contextLine:
+          'Bachelor’s thesis at Sharif University of Technology.',
+        links: [
+          { label: 'Frontend Repo ↗', url: 'https://github.com/fahimeh94tolouee/dorm-app-frontend' },
+          { label: 'Backend Repo ↗', url: 'https://github.com/fahimeh94tolouee/dorm-app-backend' }
+        ],
+        stageClass: 'h-[560px] bg-[#14121b]',
+        mediaHtml: `
+          <video controls preload="metadata" poster="assets/dorm-rooms.jpg" playsinline class="w-full h-full object-contain bg-[#14121b]">
+            <source src="assets/dorm-app-demo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        `
+      },
+      {
+        id: 'period-tracker',
+        index: '06',
+        title: 'Period Tracker',
+        category: 'Software & Web',
+        year: 'Jul 2020',
+        hasVideo: true,
+        stack: 'Android, Java, SQLite',
+        cardMediaHtml: `
+          <div class="w-full h-full bg-[#17151f] flex items-center justify-center overflow-hidden">
+            <img src="assets/period-reports.jpg" alt="Period Tracker Android app" class="h-full w-auto object-contain" />
+          </div>
+        `,
+        shortDesc:
+          'An offline Persian Android app for menstrual cycle tracking.',
+        note:
+          'An offline Persian Android app for menstrual cycle tracking.',
+        roleNote:
+          'A basic course project where I practiced Android fundamentals and local SQLite storage.',
+        contextLine:
+          'Co-developed as a course project at Sharif University of Technology.',
+        links: [
+          { label: 'GitHub Repo ↗', url: 'https://github.com/atiyehghm/period_tracker_persian' }
+        ],
+        stageClass: 'h-[560px] bg-[#14121b]',
+        mediaHtml: `
+          <video controls preload="metadata" poster="assets/period-reports.jpg" playsinline class="w-full h-full object-contain bg-[#14121b]">
+            <source src="assets/period-tracker-demo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        `
+      }
+    ];
+
+    const state = {
+      filter: 'All'
+    };
+
+    function getRoute() {
+      return window.location.hash.replace(/^#/, '') || '/';
+    }
+
+    function navigate(event, path) {
+      if (event) event.preventDefault();
+      window.location.hash = path;
+    }
+
+    function setFilter(category) {
+      state.filter = category;
+      render(false);
+    }
+
+    function renderHome() {
+      const categories = ['All', 'Spatial & XR', 'Software & Web'];
+      const visibleProjects =
+        state.filter === 'All'
+          ? PROJECTS
+          : PROJECTS.filter((p) => p.category === state.filter);
+
+      const filterBarHtml = categories
+        .map((cat) => {
+          const isActive = state.filter === cat;
+          return `
+            <button
+              onclick="setFilter('${cat}')"
+              class="pb-1 text-xs font-mono-code transition-colors border-b ${
+                isActive
+                  ? 'border-[#DC3522] text-[#222222] font-medium'
+                  : 'border-transparent text-[#666666] hover:text-[#222222]'
+              }"
+            >
+              ${cat}
+            </button>
+          `;
+        })
+        .join('');
+
+      const cardsHtml = visibleProjects
+        .map((project, idx) => {
+          return `
+            <article
+              onclick="navigate(event, '/project/${project.id}')"
+              style="animation-delay: ${idx * 55}ms;"
+              class="stagger-card project-card cursor-pointer flex flex-col justify-between group"
+            >
+              <div>
+                <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E2E2E2] bg-[#FAFAFA]">
+                  <div class="media-zoom w-full h-full">
+                    ${project.cardMediaHtml}
+                  </div>
+                  ${
+                    project.hasVideo
+                      ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 bg-[#222222]/85 text-white font-mono-code text-[10px] tracking-wide">VIDEO &#9654;</span>`
+                      : ''
+                  }
+                </div>
+
+                <div class="p-5">
+                  <h3 class="text-[16px] font-bold text-[#222222] leading-snug">
+                    ${project.title}
+                  </h3>
+
+                  <p class="mt-2 text-[13.5px] leading-relaxed text-[#333333]">
+                    ${project.shortDesc}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-5 pb-4 pt-2 flex items-center justify-between text-[11px] font-mono-code border-t border-[#F2F2F2]">
+                <span class="text-[#777777]">${project.index} · ${project.category}</span>
+                <span class="open-cue">Open &rarr;</span>
+              </div>
+
+              <div class="crimson-sweep"></div>
+            </article>
+          `;
+        })
+        .join('');
+
+      return `
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-2">
+            <div class="flex items-center gap-5">
+              ${filterBarHtml}
+            </div>
+            <span class="font-mono-code text-[11px] text-[#777777]">
+              ${visibleProjects.length} ${visibleProjects.length === 1 ? 'project' : 'projects'}
+            </span>
+          </div>
+
+          <section aria-labelledby="heading-projects">
+            <h2 id="heading-projects" class="cv-section-heading mb-6">
+              <span><span class="cv-accent">Pro</span>jects</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+              ${cardsHtml}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderProjectDetail(projectId) {
+      const idx = PROJECTS.findIndex((p) => p.id === projectId);
+      const project = PROJECTS[idx] || PROJECTS[0];
+      const prevProject = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+      const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
+
+      const linksHtml =
+        project.links && project.links.length > 0
+          ? `
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              ${project.links
+                .map(
+                  (link) => `
+                  <a
+                    href="${link.url}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono-code text-xs px-3 py-1.5 border border-[#222222] text-[#222222] hover:border-[#DC3522] hover:bg-[#DC3522] hover:text-white transition-colors"
+                  >
+                    ${link.label}
+                  </a>
+                `
+                )
+                .join('')}
+            </div>
+          `
+          : '';
+
+      return `
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-4">
+          <div class="pb-4 mb-6 border-b border-[#E2E2E2] flex items-center justify-between">
+            <a
+              href="#/"
+              onclick="navigate(event, '/')"
+              class="font-mono-code text-xs text-[#666666] hover:text-[#DC3522] transition-colors"
+            >
+              &larr; All Projects
+            </a>
+            <span class="font-mono-code text-[11px] text-[#777777]">
+              ${project.index} / ${project.category}
+            </span>
+          </div>
+
+          <div class="mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <h2 class="text-2xl sm:text-[28px] font-bold tracking-[-0.015em] text-[#222222]">
+                ${project.title}
+              </h2>
+              <span class="text-xs italic text-[#777777] shrink-0">
+                ${project.year}
+              </span>
+            </div>
+
+            ${linksHtml}
+          </div>
+
+          <!-- Single Clean Media Frame -->
+          <section aria-label="Project Demo" class="border border-[#E2E2E2] mb-10 overflow-hidden ${project.stageClass}">
+            ${project.mediaHtml}
+          </section>
+
+          <!-- Single Concise Note + Tech Stack -->
+          <section aria-labelledby="heading-notes" class="mb-12">
+            <h3 id="heading-notes" class="cv-section-heading mb-5">
+              <span><span class="cv-accent">Not</span>es</span>
+            </h3>
+
+            <div class="space-y-4 text-[14.5px] leading-relaxed text-[#333333]">
+              <p>${project.note}</p>
+              ${project.roleNote ? `<p>${project.roleNote}</p>` : ''}
+              <p class="text-[13px] italic text-[#666666]">${project.contextLine}</p>
+              <div class="pt-3 border-t border-[#EFEFEF] flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                <span class="text-xs font-bold uppercase tracking-[0.08em] text-[#222222] shrink-0">Tech Stack</span>
+                <span class="font-mono-code text-xs text-[#555555]">${project.stack}</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Previous / Next Project -->
+          <nav aria-label="Project Pagination" class="pt-6 border-t border-[#E2E2E2] grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a
+              href="#/project/${prevProject.id}"
+              onclick="navigate(event, '/project/${prevProject.id}')"
+              class="p-4 border border-[#E2E2E2] hover:border-[#222222] transition-colors flex flex-col"
+            >
+              <span class="font-mono-code text-[11px] text-[#777777] mb-1">&larr; Previous Project</span>
+              <span class="text-sm font-bold text-[#222222]">${prevProject.title}</span>
+            </a>
+
+            <a
+              href="#/project/${nextProject.id}"
+              onclick="navigate(event, '/project/${nextProject.id}')"
+              class="p-4 border border-[#E2E2E2] hover:border-[#222222] transition-colors flex flex-col sm:text-right"
+            >
+              <span class="font-mono-code text-[11px] text-[#777777] mb-1">Next Project &rarr;</span>
+              <span class="text-sm font-bold text-[#222222]">${nextProject.title}</span>
+            </a>
+          </nav>
+        </div>
+      `;
+    }
+
+    function render(animate = true) {
+      const route = getRoute();
+      const app = document.getElementById('app');
+      let html = '';
+
+      if (route.startsWith('/project/')) {
+        const id = route.replace('/project/', '');
+        html = renderProjectDetail(id);
+      } else {
+        html = renderHome();
+      }
+
+      app.innerHTML = `<div class="${animate ? 'view-enter' : ''}">${html}</div>`;
+      if (animate) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    window.addEventListener('hashchange', () => render(true));
+    window.addEventListener('DOMContentLoaded', () => render(true));
+  </script>
+</body>
+</html>
